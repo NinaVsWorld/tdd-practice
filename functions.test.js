@@ -1,4 +1,4 @@
-import { capitalise } from "./functions.js";
+import { capitalise, reverseString } from "./functions.js";
 
 test("capitalises the first letter of a string", () => {
   expect(capitalise("alfie")).toBe("Alfie");
@@ -7,7 +7,7 @@ test("capitalises the first letter of a string", () => {
 });
 
 test("reverses a string", () => {
-    expect(reverseString('hello')).toBe('olleh');
-    expect(reverseString('Hello!')).toBe('!olleH');
-    expect(reverseString('')).toBe('');
-})
+  expect(reverseString("hello")).toBe("olleh");
+  expect(reverseString("Hello!")).toBe("!olleH");
+  expect(reverseString("")).toBe("");
+});
