@@ -64,3 +64,9 @@ test("takes a calculator object and returns calculations of basic operations", (
     expect(calculator.divide(a, b)).toBeCloseTo(t.expectedQuotient);
   });
 });
+
+test("takes a string and shifts each character by a shift factor", () => {
+  expect(caesarCipher("xyz", 3)).toBe("abc");
+  expect(caesarCipher("HeLLo", 3)).toBe("KhOOr");
+  expect(caesarCipher("Hello, World!", 3)).toBe("Khoor, Zruog!");
+});
