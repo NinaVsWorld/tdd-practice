@@ -1,4 +1,9 @@
-import { capitalise, reverseString, calculator } from "./functions.js";
+import {
+  capitalise,
+  reverseString,
+  calculator,
+  analyseArray,
+} from "./functions.js";
 
 test("capitalises the first letter of a string", () => {
   expect(capitalise("alfie")).toBe("Alfie");
@@ -71,53 +76,53 @@ test("takes a string and shifts each character by a shift factor", () => {
   expect(caesarCipher("Hello, World!", 3)).toBe("Khoor, Zruog!");
 });
 
-test('takes an array of numbers and returns obj with avg, min, max, length', () => {
-    let testCases = [
-        {
-            array: [1,8,3,4,2,6],
-            expectedAvg: 4,
-            expectedMin: 1,
-            expectedMax: 8,
-            expectedLength: 6
-        }, 
-        {
-            array: [0,0,0],
-            expectedAvg: 0,
-            expectedMin: 0,
-            expectedMax: 0,
-            expectedLength: 3
-        },
-        {
-            array: [1,3,5,7],
-            expectedAvg: 4,
-            expectedMin: 1,
-            expectedMax: 7,
-            expectedLength: 4
-        },
-        {
-            array: [0,1,0],
-            expectedAvg: 0.33,
-            expectedMin: 0,
-            expectedMax: 1,
-            expectedLength: 3
-        },
-        {
-            array: [],
-            expectedAvg: 0,
-            expectedMin: 0,
-            expectedMax: 0,
-            expectedLength: 0
-        }
-    ];
-    testCases.forEach(obj => {
-        let result = analyseArray(obj.array);
-        let avg = obj.expectedAvg;
-        let min = obj.expectedMin;
-        let max = obj.expectedMax;
-        let len = obj.expectedLength;
-        expect(result.average).toBeCloseTo(avg);
-        expect(result.min).toEquals(min);
-        expect(result.max).toEquals(max);
-        expect(result.len).toEquals(len);
-    });
+test("takes an array of numbers and returns obj with avg, min, max, length", () => {
+  let testCases = [
+    {
+      array: [1, 8, 3, 4, 2, 6],
+      expectedAvg: 4,
+      expectedMin: 1,
+      expectedMax: 8,
+      expectedLength: 6,
+    },
+    {
+      array: [0, 0, 0],
+      expectedAvg: 0,
+      expectedMin: 0,
+      expectedMax: 0,
+      expectedLength: 3,
+    },
+    {
+      array: [1, 3, 5, 7],
+      expectedAvg: 4,
+      expectedMin: 1,
+      expectedMax: 7,
+      expectedLength: 4,
+    },
+    {
+      array: [0, 1, 0],
+      expectedAvg: 0.33,
+      expectedMin: 0,
+      expectedMax: 1,
+      expectedLength: 3,
+    },
+    {
+      array: [],
+      expectedAvg: 0,
+      expectedMin: 0,
+      expectedMax: 0,
+      expectedLength: 0,
+    },
+  ];
+  testCases.forEach((obj) => {
+    let result = analyseArray(obj.array);
+    let avg = obj.expectedAvg;
+    let min = obj.expectedMin;
+    let max = obj.expectedMax;
+    let len = obj.expectedLength;
+    expect(result.average).toBeCloseTo(avg);
+    expect(result.min).toEqual(min);
+    expect(result.max).toEqual(max);
+    expect(result.length).toEqual(len);
+  });
 });
