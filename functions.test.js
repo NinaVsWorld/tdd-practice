@@ -1,4 +1,4 @@
-import { capitalise, reverseString } from "./functions.js";
+import { capitalise, reverseString, calculator } from "./functions.js";
 
 test("capitalises the first letter of a string", () => {
   expect(capitalise("alfie")).toBe("Alfie");
@@ -12,49 +12,55 @@ test("reverses a string", () => {
   expect(reverseString("")).toBe("");
 });
 
-test('takes a calculator object and returns calculations of basic operations', () => {
-    let testCases = [
-        {
-            obj: new Calculator(1, 2),
-            expectedSum: 3,
-            expectedDifference: -1,
-            expectedProduct: 2,
-            expectedQuotient: 0.5
-        },
-        {
-            obj: new Calculator(2, 5),
-            expectedSum: 7,
-            expectedDifference: -3,
-            expectedProduct: 10,
-            expectedQuotient: 0.4
-        },
-        {
-            obj: new Calculator(3, 3),
-            expectedSum: 6,
-            expectedDifference: 0,
-            expectedProduct: 9,
-            expectedQuotient: 1
-        },
-        {
-            obj: new Calculator(1, 0),
-            expectedSum: 1,
-            expectedDifference: 1,
-            expectedProduct: 0,
-            expectedQuotient: NaN
-        },
-        {
-            obj: new Calculator(1, 3),
-            expectedSum: 4,
-            expectedDifference: -2,
-            expectedProduct: 3,
-            expectedQuotient: 0.3
-        }
-    ];
-    testCases.forEach(t => {
-        let calculator = t.obj;
-        expect(calculator.add()).toEqual(t.expectedSum);
-        expect(calculator.subtract()).toEqual(t.expectedDifference);
-        expect(calculator.multiply()).toEqual(t.expectedProduct);
-        expect(calculator.divide()).toBeCloseTo(t.expectedQuotient);
-    });
+test("takes a calculator object and returns calculations of basic operations", () => {
+  let testCases = [
+    {
+      input1: 1,
+      input2: 2,
+      expectedSum: 3,
+      expectedDifference: -1,
+      expectedProduct: 2,
+      expectedQuotient: 0.5,
+    },
+    {
+      input1: 2,
+      input2: 5,
+      expectedSum: 7,
+      expectedDifference: -3,
+      expectedProduct: 10,
+      expectedQuotient: 0.4,
+    },
+    {
+      input1: 3,
+      input2: 3,
+      expectedSum: 6,
+      expectedDifference: 0,
+      expectedProduct: 9,
+      expectedQuotient: 1,
+    },
+    {
+      input1: 1,
+      input2: 0,
+      expectedSum: 1,
+      expectedDifference: 1,
+      expectedProduct: 0,
+      expectedQuotient: Infinity,
+    },
+    {
+      input1: 1,
+      input2: 3,
+      expectedSum: 4,
+      expectedDifference: -2,
+      expectedProduct: 3,
+      expectedQuotient: 0.33,
+    },
+  ];
+  testCases.forEach((t) => {
+    let a = t.input1;
+    let b = t.input2;
+    expect(calculator.add(a, b)).toEqual(t.expectedSum);
+    expect(calculator.subtract(a, b)).toEqual(t.expectedDifference);
+    expect(calculator.multiply(a, b)).toEqual(t.expectedProduct);
+    expect(calculator.divide(a, b)).toBeCloseTo(t.expectedQuotient);
+  });
 });
