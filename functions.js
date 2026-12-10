@@ -73,12 +73,6 @@ function stringToNum(str) {
   return numArr;
 }
 
-// wraps a character back around the alphabet when character goes past z
-function wrapAround(charNum, key) {
-  // works on the assumption that a : 0, ... z : 25
-  return (charNum + key) % 26;
-}
-
 // meat and bones; shifts each character by given key
 function shiftNumArr(numArr, key) {
   const shiftedArr = [];
@@ -103,7 +97,8 @@ function shiftChar(char, factor, key) {
   // normalises an ascii value to be between 0 and 25
   let c = char - factor;
   if (c + key > 25) {
-    c = wrapAround(c, key);
+    // wrap around back to beginning of alphabet
+    c = (c + key) % 26;
   } else {
     c = c + key;
   }
