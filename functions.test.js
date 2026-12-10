@@ -3,6 +3,7 @@ import {
   reverseString,
   calculator,
   analyseArray,
+  caesarCipher,
 } from "./functions.js";
 
 test("capitalises the first letter of a string", () => {
@@ -74,6 +75,7 @@ test("takes a string and shifts each character by a shift factor", () => {
   expect(caesarCipher("xyz", 3)).toBe("abc");
   expect(caesarCipher("HeLLo", 3)).toBe("KhOOr");
   expect(caesarCipher("Hello, World!", 3)).toBe("Khoor, Zruog!");
+  expect(caesarCipher("H3ll0", 3)).toBe("K3oo0");
 });
 
 test("takes an array of numbers and returns obj with avg, min, max, length", () => {

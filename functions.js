@@ -61,3 +61,70 @@ function maxArray(array) {
   }
   return max;
 }
+
+/** caesarCipher and helpers **/
+// converts a string to an array of each character's ascii value
+function stringToNum(str) {
+  const numArr = [];
+  for (let i = 0; i < str.length; i++) {
+    let num = str.charCodeAt(i);
+    numArr.push(num);
+  }
+  return numArr;
+}
+
+// wraps a character back around the alphabet when character goes past z
+function wrapAround(charNum, key) {
+  // works on the assumption that a : 0, ... z : 25
+  return (charNum + key) % 26;
+}
+
+// meat and bones; shifts each character by given key
+function shiftNumArr(numArr, key) {
+  const shiftedArr = [];
+  for (let i = 0; i < numArr.length; i++) {
+    let c = numArr[i];
+
+    if (65 <= c && c <= 90) {
+      c = shiftChar(c, 65, key);
+    }
+
+    if (97 <= c && c <= 122) {
+      c = shiftChar(c, 97, key);
+    }
+
+    shiftedArr.push(c);
+  }
+  return shiftedArr;
+}
+
+// determines whether to wrap around or shift a character by a key
+function shiftChar(char, factor, key) {
+  // normalises an ascii value to be between 0 and 25
+  let c = char - factor;
+  if (c + key > 25) {
+    c = wrapAround(c, key);
+  } else {
+    c = c + key;
+  }
+  // converts c back to a valid alphabetical ascii value
+  c = c + factor;
+  return c;
+}
+
+// converts an array of ascii values to characters
+function numToString(numArr) {
+  let charArr = [];
+  for (let i = 0; i < numArr.length; i++) {
+    const c = String.fromCharCode(numArr[i]);
+    charArr.push(c);
+  }
+  return charArr;
+}
+
+export function caesarCipher(str, key) {
+  const numArr = stringToNum(str);
+  const shifted = shiftNumArr(numArr, key);
+  const shiftedCharArr = numToString(shifted);
+  return shiftedCharArr.join("");
+}
